@@ -1,0 +1,287 @@
+:root {
+  --primary-color: #2196f3;
+  --light-bg: #e3f2fd;
+  --dark-text: #333333;
+  --bot-bg: #f1f1f1;
+  --user-bg: #d1f0ff;
+  --font-main: 'Open Sans', sans-serif;
+}
+
+
+/* -----------------------------
+   🌐 الخط العام للصفحة
+----------------------------- */
+body {
+  font-family: var(--font-main);
+  background-color: white;
+  margin: 0;
+  padding: 0;
+  color: var(--dark-text);
+}
+
+/* -----------------------------
+   🔹 رأس الصفحة
+----------------------------- */
+.header-bot {
+  background-color: var(--primary-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.header-bot img {
+  height: 50px;
+  transition: transform 0.3s;
+}
+
+.header-bot img:hover {
+  transform: rotate(5deg) scale(1.05);
+}
+
+.header-bot h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+/* -----------------------------
+   💬 الرسالة الترحيبية
+----------------------------- */
+
+.welcome-bot {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.welcome-bot h1 {
+  color: #2e7d32;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* 🔔 تلميح الترحيب */
+.welcome-tip {
+  background-color: #e0f7fa;
+  color: #00695c;
+  font-size: 16px;
+  max-width: 800px;
+  margin: 15px auto;
+  padding: 15px 20px;
+  border-left: 5px solid #26c6da;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideFadeInFromLeft 0.8s ease forwards;
+}
+
+.welcome-tip img {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+
+/* -----------------------------
+   💬 نافذة الدردشة
+----------------------------- */
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+  overflow-y: auto;
+  height: 400px;
+  scroll-behavior: smooth;
+}
+
+@keyframes slideFadeInFromRight {
+  0% { opacity: 0; transform: translateX(50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFadeInFromLeft {
+  0% { opacity: 0; transform: translateX(-50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* 💬 الرسائل الأساسية */
+.message {
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: 18px;
+  max-width: 75%;
+  font-size: 16px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  transition: 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 👤 رسالة المستخدم */
+.message.user {
+  align-self: flex-end;
+  background-color: var(--user-bg);
+  color: #003b63;
+  animation: slideFadeInFromRight 0.5s ease forwards;
+  border-bottom-right-radius: 0;
+}
+
+/* 🤖 رسالة البوت */
+.message.bot {
+  align-self: flex-start;
+  background-color: var(--bot-bg);
+  color: #333;
+  animation: slideFadeInFromLeft 0.5s ease forwards;
+  border-bottom-left-radius: 0;
+}
+
+/* 🌟 تأثير عند المرور */
+.message:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transition: 0.4s ease;
+}
+
+/* 🖼️ صورة البوت داخل الرسالة */
+.message.bot img {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+}
+
+/* -----------------------------
+   📝 إدخال الرسالة
+----------------------------- */
+/* 📥 منطقة الإدخال */
+
+.input-question {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  background-color: #f9f9f9;
+  border-top: 1px solid #ddd;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #ffffff;
+  border: 2px solid #bdeeff;
+  border-radius: 30px;
+  padding: 8px 15px;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.input-wrapper input {
+  border: none;
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  outline: none;
+  background: transparent;
+}
+
+/* 🔘 زر الإرسال */
+.send-btn {
+  background-color: #3fb9c2;
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.send-btn img {
+  height: 22px;
+  width: 22px;
+  filter: brightness(0) invert(1);
+}
+
+.send-btn:hover {
+  background-color: #2da9b1;
+  transform: scale(1.1);
+}
+
+.timestamp {
+  font-size: 12px;
+  color: gray;
+  margin-left: 10px;
+}
+
+.typing-text {
+  display: inline-block;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.typing-text .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px;
+  background-color: #4CAF50;
+  border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+
+.typing-text .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-text .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 80%, 100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+
+/* -----------------------------
+   📱 استجابة للشاشات الصغيرة
+----------------------------- */
+@media (max-width: 768px) {
+  .chat-window {
+    height: 300px;
+    padding: 10px;
+  }
+
+  .message {
+    font-size: 14px;
+    max-width: 90%;
+  }
+
+  .welcome-bot h1 {
+    font-size: 20px;
+  }
+
+  .input-wrapper {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .welcome-tip {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+
+  .welcome-tip img {
+    width: 30px;
+    height: 30px;
+  }
+}

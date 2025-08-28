@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mental Health Chatbot</title>
+
+  <!-- خطوط Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- ربط CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+
+<body>
+  <!-- رأس الصفحة -->
+  <header class="header-bot">
+    <div class="bot-img">
+      <img src="{{ url_for('static', filename='images/chatbot.png') }}" alt="Bot Icon">
+    </div>
+    <h2>Calmind Bot</h2>
+  </header>
+
+  <!-- رسالة ترحيبية -->
+  <section class="welcome-bot">
+  <h1>Welcome {{ username }}</h1>
+  </section>
+{% if not chat_history %}
+<div class="welcome-tip">
+  <p>
+    <img src="{{ url_for('static', filename='images/chatbot.png') }}" alt="bot" height="30" />
+    Hi there! You can ask me how to relax, how to deal with stress, or just say how you feel 💬
+  </p>
+</div>
+{% endif %}
+
+  <!-- نافذة المحادثة -->
+  <main class="Responces">
+    <div class="chat-window" id="chat-window">
+      {% for chat in chat_history %}
+        {% if chat.user_message %}
+          <div class="message user">
+            <span>{{ chat.user_message }}</span>
+            <span class="timestamp">🕒 {{ chat.timestamp }}</span>
+          </div>
+        {% endif %}
+
+        {% if chat.bot_message %}
+          <div class="message bot">
+            <img src="{{ url_for('static', filename='images/chatbot.png') }}" alt="bot" height="30">
+            <span>{{ chat.bot_message }}</span>
+            <span class="timestamp">🕒 {{ chat.timestamp }}</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+      <div id="typing-indicator" class="message bot" style="display: none;">
+  <img src="{{ url_for('static', filename='images/chatbot.png') }}" alt="bot" height="30">
+  <span class="typing-text">
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </span>
+     </div>
+
+    </div>
+
+    <!-- نموذج الإدخال -->
+    <form id="chat-form" action="/" method="post">
+      <div class="input-question">
+        <div class="input-wrapper">
+          <input type="text" name="user_input" placeholder="Ask me about your feelings?" required>
+          <button class="send-btn" type="submit">
+            <img src="{{ url_for('static', filename='images/up-arrow.png') }}" alt="Send">
+          </button>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
